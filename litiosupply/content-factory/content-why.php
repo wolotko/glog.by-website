@@ -5,7 +5,10 @@
         <?php endif; ?>
         <div class="d-flex flex-column gap-5 align-items-center">
             <div class="row row-cols-xl-3 row-cols-1 align-items-stretch">
-                <?php foreach($args['why_list'] as $reason) : ?>
+                <?php foreach ($args['why_list'] as $reason):
+                    $link = $reason['link'] ?? '';
+                    $url = esc_url(is_array($link) ? ($link['url'] ?? '') : $link);
+                ?>
                     <div class="col pb-5">
                         <div class="card card-outline-hover gap-3 align-items-center text-center p-5 h-100">
                             <?php if($reason['icon'] != 'NONE' ) : ?>
@@ -13,7 +16,13 @@
                                     <?php echo file_get_contents(get_template_directory() . '/image/icons/'. $reason['icon'] .'.svg'); ?>
                                 </div>
                             <?php endif; ?>
-                            <h4 class="text-color"><?php echo $reason['title']; ?></h4>
+                            <h4 class="text-color">
+                                <?php if ($url !== ''): ?>
+                                    <a class="stretched-link text-reset" href="<?php echo $url; ?>"><?php echo $reason['title']; ?></a>
+                                <?php else: ?>
+                                    <?php echo $reason['title']; ?>
+                                <?php endif; ?>
+                            </h4>
                             <?php if($reason['description'] != '') : ?>
                                 <p class="font-1 text-color-2">
                                     <?php echo $reason['description']; ?>
