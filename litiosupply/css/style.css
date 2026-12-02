@@ -1731,6 +1731,12 @@ a {
 {
     color:#000 !important;
 }
+#contacts p.text-color-2,
+#contacts a[href^="mailto:"],
+#contacts a[href^="tel:"] {
+    font-size: 18px;
+}
+
 [textimage] + [textimage],
 #contacts + [textimage]
 {
