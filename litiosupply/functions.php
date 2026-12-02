@@ -107,7 +107,7 @@
     		'menu_icon'           => 'dashicons-image-filter',
     		'hierarchical'        => false,
     		'supports'            => [ 'title', 'revisions', 'page-attributes' ], 
-    		'taxonomies'          => [],
+			'taxonomies'          => [ 'post_tag' ],
     		'has_archive'         => true,
     		'rewrite'             => true,
     		'query_var'           => false,
