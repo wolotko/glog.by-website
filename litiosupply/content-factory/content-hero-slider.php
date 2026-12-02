@@ -48,7 +48,7 @@
                             </p>
 
                             <?php if ($buttonLabel !== '' && $buttonUrl !== ''): ?>
-                                <a class="btn btn-accent align-self-start" href="<?php echo $buttonUrl; ?>">
+                                <a class="btn btn-accent px-5 py-3 align-self-start" href="<?php echo $buttonUrl; ?>">
                                     <?php echo esc_html($buttonLabel); ?>
                                 </a>
                             <?php endif; ?>
