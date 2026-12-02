@@ -2132,6 +2132,10 @@ footer span a em
     color: var(--bs-heading-color);   
     font-size:25px;
 }
+.text-image-home-copy :is(p, li, p a, p span, li a, li span, span.text-color-2) {
+    font-size: 18px;
+}
+
 [textimage] p a
 {
     color: var(--text-color);

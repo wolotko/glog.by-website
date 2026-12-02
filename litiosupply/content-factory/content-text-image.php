@@ -8,7 +8,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col col-lg-7 px-4">
+            <div class="col col-lg-7 px-4<?php if (is_front_page()): ?> text-image-home-copy<?php endif; ?>">
                 <div class="d-flex flex-column gap-3 pe-xl-5 text-center text-md-start align-items-center align-items-xl-start">
                     
 
