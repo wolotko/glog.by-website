@@ -16,7 +16,11 @@
     });
 </script>
 <div class="hero-slider owl-carousel">
-    <?php foreach ($args['list'] as $slide): ?>
+    <?php foreach ($args['list'] as $slide):
+        $buttonLabel = trim($slide['btn_name'] ?? '');
+        $buttonLink = $slide['btn_link'] ?? '';
+        $buttonUrl = esc_url(trim(is_array($buttonLink) ? ($buttonLink['url'] ?? '') : $buttonLink));
+    ?>
         <div class="section position-relative ps-0" hero>
             <div class="floating-banner">
                 <img
@@ -42,6 +46,12 @@
                             <p>
                                 <?php echo esc_html($slide['description']); ?>
                             </p>
+
+                            <?php if ($buttonLabel !== '' && $buttonUrl !== ''): ?>
+                                <a class="btn btn-accent align-self-start" href="<?php echo $buttonUrl; ?>">
+                                    <?php echo esc_html($buttonLabel); ?>
+                                </a>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
