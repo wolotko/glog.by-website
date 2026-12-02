@@ -19,7 +19,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="<?php bloginfo('template_directory') ?>/css/style-trucks.css?v=2.16">
+    <link rel="stylesheet" href="<?php bloginfo('template_directory') ?>/css/style-trucks.css?v=2.17">
     <link rel="stylesheet" href="<?php bloginfo('template_directory') ?>/css/style.css?v=2.16">
     
     <title><?php echo $title; ?></title>

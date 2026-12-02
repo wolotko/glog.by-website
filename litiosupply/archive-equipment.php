@@ -63,7 +63,7 @@
                                                     $price_byn = $equipment_price * $exrates_eur_rate;
                                                     $price_usd = $price_byn / $exrates_usd_rate;
                                                 ?>
-                                                <i><?php echo number_format($price_byn, 0, ',', ' '); ?> руб.</i><i>Расчетная цена</i><?php /* <i><?php echo number_format($equipment_price, 0, ',', ' '); ?> &euro;</i> */ ?>
+                                                <i class="equipment-price-amount"><?php echo number_format($price_byn, 0, ',', ' '); ?> руб.</i><?php /* <i>Расчетная цена</i> */ ?><?php /* <i><?php echo number_format($equipment_price, 0, ',', ' '); ?> &euro;</i> */ ?>
                                             </div>
                                         </div>
                     

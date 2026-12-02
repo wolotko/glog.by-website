@@ -6989,7 +6989,7 @@ body > .b24-form form button[type=submit]:hover
         font-size:16px;
     }
 }
-.stock-price .price-wrap i:last-child,
+.stock-price .price-wrap i:last-child:not(.equipment-price-amount),
 .stock-price .price-wrap b[usd],
 .stock-price .price-wrap i[del]:last-child
 {
@@ -6998,7 +6998,7 @@ body > .b24-form form button[type=submit]:hover
 }
 @media (max-width: 550px)
 {
-    .stock-price .price-wrap i:last-child,
+    .stock-price .price-wrap i:last-child:not(.equipment-price-amount),
     .stock-price .price-wrap b[usd],
     .stock-price .price-wrap i[del]:last-child
     {
