@@ -115,4 +115,12 @@
     
     }
 
+add_action('pre_get_posts', 'glog_filter_equipment_tag_archive');
+
+function glog_filter_equipment_tag_archive($query) {
+    if (!is_admin() && $query->is_main_query() && $query->is_tag()) {
+        $query->set('post_type', 'equipment');
+    }
+}
+
 ?>

@@ -1,4 +1,3 @@
-<?php get_header('', array( 'type' => 'text' )); ?>   
 <?php
     global $wp_query;
     $paged = max(1, (int) get_query_var('paged'));
@@ -10,8 +9,9 @@
                 <div class="col-12">
                     <?php
                         
-                        // если фильтров нет — базовый заголовок
-                        $h1 = 'Спецтехника и оборудование  от компании GLOG';
+                        $h1 = is_tag()
+                            ? single_tag_title('', false)
+                            : 'Спецтехника и оборудование  от компании GLOG';
                         
                         // пагинация
                         if ($paged > 1) :

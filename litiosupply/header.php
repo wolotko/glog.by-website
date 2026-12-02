@@ -2,9 +2,9 @@
 <html lang="ru">
 <?php 
     global $post;
-    $pid = $post->ID;
+    $pid = $post->ID ?? 0;
 	$title = wp_get_document_title();
-	if( get_field('sharing_title', $pid) ) :
+	if( !is_tag() && get_field('sharing_title', $pid) ) :
 		$title = get_field('sharing_title', $pid);
 	endif;
 	
@@ -26,7 +26,7 @@
     
     <!-- Primary Meta Tags -->
     <meta name="title" content="<?php echo $title; ?>" />
-    <?php if ( !is_post_type_archive('news') ) : ?>
+    <?php if ( !is_post_type_archive('news') && !is_tag() ) : ?>
         <meta name="description" content="<?php echo get_field('sharing_description', $pid); ?>" />
         
         <!-- Open Graph / Facebook -->
