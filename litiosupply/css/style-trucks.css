@@ -8033,6 +8033,34 @@ section[track-func] .basic-options-row div:last-child
 	overflow: hidden;
 	border-radius:20px;
 }
+.equipment-card-photo {
+    position: relative;
+}
+
+.equipment-stock-label {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    background-color: #efb357;
+    color: #17120a;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.equipment-stock-label::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
 .cars2[trucks] figure img 
 {
 	width: 100%;

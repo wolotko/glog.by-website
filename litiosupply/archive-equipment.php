@@ -33,7 +33,10 @@
                     <?php while (have_posts()) : the_post(); ?>
                         <div class="col-lg-6 col-md-12 mb-30 cars-stock-item">
                             <div class="item">
-                                <figure>
+                                <figure class="equipment-card-photo">
+                                    <?php if (has_tag('v-nalichii')): ?>
+                                        <span class="equipment-stock-label">В наличии</span>
+                                    <?php endif; ?>
                                     <img src="<?php echo get_field('equipment_photos')[0]['photo']; ?>"
                                          alt="Купить <?php echo get_field('sharing_title'); ?> с доставкой в Беларусь"
                                          class="img-fluid">
