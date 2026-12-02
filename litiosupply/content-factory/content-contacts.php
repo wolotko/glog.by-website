@@ -7,7 +7,7 @@
                         <div class="d-flex flex-column gap-3">
 
                             <h3 class="fw-semibold"><?php echo $args['title']; ?></h3>
-                            <p class="text-color-2"><?php echo $args['descriotion']; ?></p>
+                            <div class="contact-description"><?php echo $args['descriotion']; ?></div>
                         </div>
                         <?php if($args['email'] && $args['phone'] ) : ?>
                             <hr>

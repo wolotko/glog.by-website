@@ -1731,7 +1731,8 @@ a {
 {
     color:#000 !important;
 }
-#contacts p.text-color-2,
+#contacts .contact-description,
+#contacts .contact-description :is(p, li, a, span),
 #contacts a[href^="mailto:"],
 #contacts a[href^="tel:"] {
     font-size: 18px;
