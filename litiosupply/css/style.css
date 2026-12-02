@@ -78,6 +78,7 @@ h2 {
     font-size: 60px;
 }
 
+.hero-slider h1,
 h3 {
     font-size: 44px;
 }
@@ -1478,6 +1479,7 @@ a {
         font-size: 38px;
     }
 
+    .hero-slider h1,
     h3 {
         font-size: 21px;
     }
@@ -2192,6 +2194,10 @@ footer span a em
 {
     color:var(--text-color);   
 }
+.hero-slider [herotext] p {
+    font-size: 18px;
+}
+
 .hero-slider [hero] {
     position: relative;
     width: 100%;
