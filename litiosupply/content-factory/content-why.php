@@ -7,7 +7,17 @@
             <div class="row row-cols-xl-3 row-cols-1 align-items-stretch">
                 <?php foreach ($args['why_list'] as $reason):
                     $link = $reason['link'] ?? '';
-                    $url = esc_url(is_array($link) ? ($link['url'] ?? '') : $link);
+                    $url = is_array($link) ? ($link['url'] ?? '') : $link;
+                    $tagId = (int) ($reason['tag'] ?? 0);
+
+                    if ($tagId > 0) {
+                        $tagUrl = get_term_link($tagId, 'post_tag');
+                        if (!is_wp_error($tagUrl)) {
+                            $url = $tagUrl;
+                        }
+                    }
+
+                    $url = esc_url($url);
                 ?>
                     <div class="col pb-5">
                         <div class="card card-outline-hover gap-3 align-items-center text-center p-5 h-100">
