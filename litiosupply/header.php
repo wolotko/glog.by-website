@@ -3,6 +3,8 @@
 <?php 
     global $post;
     $pid = $post->ID ?? 0;
+    $show_cart = shortcode_exists('glog_equipment_cart')
+        && !(function_exists('glog_requests_cart_hidden') && glog_requests_cart_hidden());
 	$title = wp_get_document_title();
 	if( !is_tag() && get_field('sharing_title', $pid) ) :
 		$title = get_field('sharing_title', $pid);
@@ -162,7 +164,7 @@
                         </a>
                     </div>
                     <div class="d-flex d-lg-none align-items-center ms-auto">
-                        <?php if (shortcode_exists('glog_equipment_cart')) : ?>
+                        <?php if ($show_cart) : ?>
                             <?php echo do_shortcode('[glog_equipment_cart icon="1"]'); ?>
                         <?php endif; ?>
                         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -234,7 +236,7 @@
                             
                         </ul>
                         <div class="mb-xl-0 mb-3 d-flex align-items-center gap-2">
-                            <?php if (shortcode_exists('glog_equipment_cart')) : ?>
+                            <?php if ($show_cart) : ?>
                                 <div class="d-none d-lg-block">
                                     <?php echo do_shortcode('[glog_equipment_cart icon="1"]'); ?>
                                 </div>

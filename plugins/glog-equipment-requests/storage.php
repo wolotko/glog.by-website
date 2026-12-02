@@ -141,6 +141,10 @@ function glog_requests_same_origin(): bool {
 function glog_requests_ajax(): void {
     global $wpdb;
     nocache_headers();
+    if (glog_requests_cart_hidden()) {
+        glog_requests_error('Корзина временно недоступна.', 503);
+        return;
+    }
     if (!glog_requests_same_origin()) {
         glog_requests_error('Запрос отклонён.', 403);
     }

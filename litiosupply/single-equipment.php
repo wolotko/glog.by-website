@@ -130,23 +130,30 @@
                         
                     </div>
 
+                    <?php $cart_hidden = function_exists('glog_requests_cart_hidden') && glog_requests_cart_hidden(); ?>
                     <div truck-cta class="glog-equipment-order">
                         <?php if (function_exists('glog_requests_frontend')) { glog_requests_frontend(); } ?>
-                        <a href="<?php echo esc_url(home_url('/contacts/')); ?>"
-                           class="btn btn-accent glog-equipment-order-button"
-                           <?php if (function_exists('glog_requests_frontend')) : ?>data-glog-add="<?php echo esc_attr(get_the_ID()); ?>"<?php endif; ?>>
-                            Добавить в корзину
-                        </a>
+                        <?php if ($cart_hidden): ?>
+                            <a href="#form" class="btn btn-accent glog-equipment-order-button">Заказать</a>
+                        <?php else: ?>
+                            <a href="<?php echo esc_url(home_url('/contacts/')); ?>"
+                               class="btn btn-accent glog-equipment-order-button"
+                               <?php if (function_exists('glog_requests_frontend')) : ?>data-glog-add="<?php echo esc_attr(get_the_ID()); ?>"<?php endif; ?>>
+                                Добавить в корзину
+                            </a>
+                        <?php endif; ?>
                         <?php if (function_exists('glog_requests_settings')) : ?>
                             <?php $request_settings = glog_requests_settings(); ?>
-                            <p class="glog-equipment-order-links">
-                                <?php if ($request_settings['delivery']) : ?>
-                                    <a href="<?php echo esc_url($request_settings['delivery']); ?>">Условия поставки и оплаты</a>
-                                <?php endif; ?>
-                                <?php if ($request_settings['returns']) : ?>
-                                    <a href="<?php echo esc_url($request_settings['returns']); ?>">Условия возврата</a>
-                                <?php endif; ?>
-                            </p>
+                            <?php if (!$cart_hidden): ?>
+                                <p class="glog-equipment-order-links">
+                                    <?php if ($request_settings['delivery']) : ?>
+                                        <a href="<?php echo esc_url($request_settings['delivery']); ?>">Условия поставки и оплаты</a>
+                                    <?php endif; ?>
+                                    <?php if ($request_settings['returns']) : ?>
+                                        <a href="<?php echo esc_url($request_settings['returns']); ?>">Условия возврата</a>
+                                    <?php endif; ?>
+                                </p>
+                            <?php endif; ?>
                             <?php if (!empty($request_settings['price_notice'])) : ?>
                                 <div class="glog-equipment-order-notice"><?php echo esc_html($request_settings['price_notice']); ?></div>
                             <?php endif; ?>

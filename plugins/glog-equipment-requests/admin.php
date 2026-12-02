@@ -28,6 +28,7 @@ add_action('admin_init', function (): void {
             }
 
             $settings = [
+                'hide_cart' => (bool) ($input['hide_cart'] ?? false),
                 'days' => $days === false ? $current['days'] : $days,
                 'message' => $message,
                 'price_notice' => sanitize_textarea_field($input['price_notice'] ?? $current['price_notice']),
@@ -47,6 +48,18 @@ add_action('admin_init', function (): void {
     ]);
 });
 
+add_action('update_option_glog_requests_settings', function ($old, $new): void {
+    if (empty($old['hide_cart']) !== empty($new['hide_cart'])) {
+        do_action('litespeed_purge_all', 'GLOG equipment cart visibility changed');
+    }
+}, 10, 2);
+
+add_action('add_option_glog_requests_settings', function ($option, $value): void {
+    if (!empty($value['hide_cart'])) {
+        do_action('litespeed_purge_all', 'GLOG equipment cart visibility changed');
+    }
+}, 10, 2);
+
 add_action('admin_menu', function (): void {
     add_menu_page('Заявки на технику', 'Заявки на технику', 'manage_options', 'glog-requests', 'glog_requests_admin', 'dashicons-clipboard');
     add_submenu_page('glog-requests', 'Настройки заявок', 'Настройки', 'manage_options', 'glog-requests-settings', 'glog_requests_admin_settings');
@@ -65,6 +78,15 @@ function glog_requests_admin_settings(): void {
         <form action="options.php" method="post">
             <?php settings_fields('glog_requests'); ?>
             <table class="form-table">
+                <tr>
+                    <th scope="row"><label for="glog-hide-cart">Скрыть корзину</label></th>
+                    <td>
+                        <input type="hidden" name="glog_requests_settings[hide_cart]" value="0">
+                        <input id="glog-hide-cart" name="glog_requests_settings[hide_cart]" type="checkbox" value="1"
+                               <?php checked($settings['hide_cart']); ?>>
+                        <p class="description">На странице техники покупатель сможет перейти к форме по кнопке «Заказать».</p>
+                    </td>
+                </tr>
                 <tr>
                     <th scope="row"><label for="glog-days">Срок хранения подборки, дней</label></th>
                     <td><input id="glog-days" type="number" required min="1" max="400"

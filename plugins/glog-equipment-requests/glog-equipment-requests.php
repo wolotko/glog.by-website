@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GLOG Equipment Requests
  * Description: Гостевая подборка техники и заявки на покупку.
- * Version: 1.0.11
+ * Version: 1.0.12
  * Author: Justpage.
  * Author URI: https://justpage.pl/
  * Requires PHP: 7.4
@@ -15,6 +15,7 @@ require_once __DIR__ . '/admin.php';
 
 function glog_requests_settings(): array {
     return wp_parse_args(get_option('glog_requests_settings', []), [
+        'hide_cart' => false,
         'days' => 30,
         'message' => 'Заявка №{номер} принята. Менеджер свяжется с вами, чтобы подтвердить цену и условия доставки.',
         'price_notice' => 'ООО „ЛитиоТранс“ не осуществляет розничную и оптовую торговлю техникой с собственного склада. Компания оказывает услуги логистического агента по поиску, сопровождению сделки и доставке спецтехники под заказ для юридических лиц и ИП. Указанные цены носят справочный характер, не являются публичной офертой (ст. 407 ГК РБ) и используются для предварительного расчета стоимости услуг поставки.',
@@ -22,6 +23,10 @@ function glog_requests_settings(): array {
         'returns' => '',
         'privacy' => '',
     ]);
+}
+
+function glog_requests_cart_hidden(): bool {
+    return !empty(glog_requests_settings()['hide_cart']);
 }
 
 const GLOG_REQUESTS_CONSENT_VERSION = '1';
@@ -38,11 +43,17 @@ function glog_requests_frontend(): void {
     $loaded = true;
 
     wp_enqueue_style('glog-equipment-requests', plugins_url('requests.css', __FILE__), [], '1.0.11');
+    if (glog_requests_cart_hidden()) {
+        return;
+    }
     wp_enqueue_script('glog-equipment-requests', plugins_url('requests.js', __FILE__), [], '1.0.11', true);
     add_action('wp_footer', 'glog_requests_dialog');
 }
 
 add_shortcode('glog_equipment_add', function ($atts): string {
+    if (glog_requests_cart_hidden()) {
+        return '';
+    }
     $atts = shortcode_atts(['id' => get_the_ID()], $atts);
     $id = absint($atts['id']);
     $post = $id ? get_post($id) : null;
@@ -58,6 +69,9 @@ add_shortcode('glog_equipment_add', function ($atts): string {
 });
 
 add_shortcode('glog_equipment_cart', function ($atts): string {
+    if (glog_requests_cart_hidden()) {
+        return '';
+    }
     glog_requests_frontend();
     $atts = shortcode_atts(['icon' => '0'], $atts);
     if ($atts['icon'] === '1') {

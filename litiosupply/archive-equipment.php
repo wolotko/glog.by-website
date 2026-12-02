@@ -1,5 +1,6 @@
 <?php
     global $wp_query;
+    $cart_hidden = function_exists('glog_requests_cart_hidden') && glog_requests_cart_hidden();
     $paged = max(1, (int) get_query_var('paged'));
     get_header('', array('type' => 'text'));
 ?>
@@ -80,13 +81,15 @@
                                         </div>
                     
                                         <div class="book mt-30 glog-equipment-order">
-                                            <a href="<?php the_permalink(); ?>" class="button-3">Подробнее</a>
-                                            <?php if (function_exists('glog_requests_frontend')) { glog_requests_frontend(); } ?>
-                                            <a href="<?php echo esc_url(home_url('/contacts/')); ?>"
-                                               class="button-3"
-                                               <?php if (function_exists('glog_requests_frontend')) : ?>data-glog-add="<?php echo esc_attr(get_the_ID()); ?>"<?php endif; ?>>
-                                                В корзину
-                                            </a>
+                                            <a href="<?php the_permalink(); ?>" class="button-3"<?php if ($cart_hidden): ?> style="grid-column: 1 / -1"<?php endif; ?>>Подробнее</a>
+                                            <?php if (!$cart_hidden): ?>
+                                                <?php if (function_exists('glog_requests_frontend')) { glog_requests_frontend(); } ?>
+                                                <a href="<?php echo esc_url(home_url('/contacts/')); ?>"
+                                                   class="button-3"
+                                                   <?php if (function_exists('glog_requests_frontend')) : ?>data-glog-add="<?php echo esc_attr(get_the_ID()); ?>"<?php endif; ?>>
+                                                    В корзину
+                                                </a>
+                                            <?php endif; ?>
                                         </div>
                     
                                     </div>
