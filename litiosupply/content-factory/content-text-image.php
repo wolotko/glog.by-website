@@ -1,4 +1,4 @@
-<div class="section" <?php if($args['order']): ?>order<?php endif; ?> textimage>
+<div class="section<?php if (is_page('proekty')) : ?> project-card<?php endif; ?>" <?php if($args['order']): ?>order<?php endif; ?> textimage>
     <div class="r-container">
         <div class="row row-cols-lg-2 row-cols-1 align-items-center">
             <div class="col col-lg-5 ps-0 pe-0 mt-5 mb-5">
@@ -38,11 +38,11 @@
                     <?php endif; ?>
                     
                     
-					<?php if( !empty($args['btn_name']) && !empty($args['btn_link']) ) : ?>
-    					<div style="margin-top:30px;">
-    						<a href="<?php echo $args['btn_link']; ?>" form class="btn btn-accent px-5 py-3"><?php echo $args['btn_name']; ?></a>
-    					</div>	
-					<?php endif; ?>
+                    <?php if( !empty($args['btn_name']) && !empty($args['btn_link']) ) : ?>
+                        <div class="text-image-action">
+                            <a href="<?php echo $args['btn_link']; ?>" form class="btn btn-accent px-5 py-3"><?php echo $args['btn_name']; ?></a>
+                        </div>
+                    <?php endif; ?>
                     
                 </div>
             </div>
