@@ -26,9 +26,9 @@ $text_tag = $is_project_card ? 'div' : 'p';
                     
                     <?php if($args['list']) : ?>
                         <?php foreach($args['list'] as $list): ?>
-                            <div class="d-flex flex-md-row flex-column gap-3 px-4 align-items-center">
+                            <div class="text-image-feature d-flex flex-md-row flex-column gap-3 px-4 align-items-center">
                                 <div>
-                                    <i class="fa-solid fa-circle-check fa-xl text-color mt-3 "></i>
+                                    <i class="fa-solid fa-circle-check fa-xl text-color mt-3" aria-hidden="true"></i>
                                 </div>
                                 <div class="d-flex flex-column">
                                     <span class="text-color-2"><?php echo $list['item']; ?></span>

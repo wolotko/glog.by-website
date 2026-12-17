@@ -1805,6 +1805,20 @@ a {
         margin-bottom: 0;
     }
 
+    .project-card .text-image-feature {
+        display: grid !important;
+        grid-template-columns: 20px minmax(0, 1fr);
+        column-gap: 12px !important;
+        align-items: start !important;
+    }
+
+    .project-card .text-image-feature .fa-circle-check {
+        margin-top: 2px !important;
+        font-size: 18px;
+        line-height: 1;
+        vertical-align: top;
+    }
+
     .project-card .text-image-action {
         margin-top: 0;
     }
