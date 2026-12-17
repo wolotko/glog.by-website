@@ -116,11 +116,13 @@
                                 <div><?php echo esc_html(number_format($price_byn, 0, ',', ' ')); ?>&nbsp;руб.</div>
                             </div>
                         <?php endif; ?>
+                        <?php /*
                         <div class="basic-options-row">
                             <div>Год выпуска</div>
                             <i></i>
                             <div><?php echo get_field('equipment_year'); ?></div>
                         </div>
+                        */ ?>
                         <?php foreach(get_field('equipment_tech_info') as $info) : ?>
                             <?php if($info['show']) : ?>
                                 <div class="basic-options-row">
