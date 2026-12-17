@@ -1789,7 +1789,8 @@ a {
         margin-bottom: 12px;
     }
 
-    .news-article :is(.section[text], .text-image-compact) :is(p, li, .text-image-feature .text-color-2) {
+    .news-article > .section[text] :is(p, li),
+    .text-image-compact :is(.text-image-copy, p, li, .text-image-feature .text-color-2) {
         font-size: 15px;
         line-height: 1.55;
     }
