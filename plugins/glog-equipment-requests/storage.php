@@ -49,15 +49,20 @@ function glog_requests_error(string $message, int $status): void {
     wp_send_json_error(['message' => $message], $status);
 }
 
-function glog_requests_product(int $id, int $quantity, float $rate): ?array {
+function glog_requests_product(int $id, int $quantity): ?array {
     $post = get_post($id);
     if (!$post || $post->post_type !== 'equipment' || $post->post_status !== 'publish' || $post->post_password) {
         return null;
     }
 
     $title = function_exists('get_field') ? get_field('sharing_title', $id) : '';
+    /*
+    $rate = function_exists('get_field') ? (float) get_field('exrates_eur_rate', 'option') : 0;
     $price = function_exists('get_field') ? (int) get_field('equipment_price', $id) : 0;
     $unit_price = $price > 0 && $rate > 0 ? (int) round($price * $rate) : null;
+    */
+    $price = function_exists('get_field') ? (int) get_field('equipment_price_byn', $id) : 0;
+    $unit_price = $price > 0 ? $price : null;
 
     return [
         'product_id' => $id,
@@ -71,14 +76,13 @@ function glog_requests_product(int $id, int $quantity, float $rate): ?array {
 }
 
 function glog_requests_snapshot(array $cart, int $revision): array {
-    $rate = function_exists('get_field') ? (float) get_field('exrates_eur_rate', 'option') : 0;
     $items = [];
     $unavailable = [];
     $count = 0;
     $total = 0;
     $has_unknown_price = false;
     foreach ($cart as $id => $quantity) {
-        $item = glog_requests_product((int) $id, (int) $quantity, $rate);
+        $item = glog_requests_product((int) $id, (int) $quantity);
         if (!$item) {
             $unavailable[] = ['product_id' => (int) $id, 'code' => sprintf('GLG-1%05d', $id)];
             continue;
@@ -197,7 +201,7 @@ function glog_requests_ajax(): void {
         glog_requests_error('Неверная позиция.', 400);
     }
     if ($operation === 'add') {
-        if (!glog_requests_product($id, 1, 0)) {
+        if (!glog_requests_product($id, 1)) {
             glog_requests_error('Эта позиция недоступна.', 404);
         }
         if (isset($cart[$id])) {

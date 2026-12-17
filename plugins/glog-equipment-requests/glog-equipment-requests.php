@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GLOG Equipment Requests
  * Description: Гостевая подборка техники и заявки на покупку.
- * Version: 1.0.12
+ * Version: 1.0.13
  * Author: Justpage.
  * Author URI: https://justpage.pl/
  * Requires PHP: 7.4
