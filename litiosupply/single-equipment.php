@@ -58,13 +58,16 @@
                 <div trucks-info>
                     
                     <?php 
+                        /*
                         $equipment_price = (int) get_field('equipment_price');
 
                         $exrates_eur_rate = (float) get_field('exrates_eur_rate', 'option');
                         $exrates_usd_rate = (float) get_field('exrates_usd_rate', 'option');
-                         
+
                         $price_byn = $equipment_price * $exrates_eur_rate;
                         $price_usd = $price_byn / $exrates_usd_rate;
+                        */
+                        $price_byn = (int) get_field('equipment_price_byn');
                     ?>
                     <div class="basic-options-list">
                         
@@ -263,7 +266,7 @@
             $hp = get_field('truck_engine_power_hp', $p_id);
             $kw = get_field('truck_engine_power_kw', $p_id);
             
-            /* цены приходят из твоего расчёта выше */
+            /* Normalize prices for structured data. */
             if ( isset($price_euro) ) :
             	$price_euro = (int) $price_euro;
             endif;

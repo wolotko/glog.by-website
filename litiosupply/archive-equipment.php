@@ -54,18 +54,23 @@
                                                 </span>
                                             </h3>
                     
-                                            <div class="price-wrap">
-                                                <?php 
-                                                    $equipment_price = (int) get_field('equipment_price');
-                            
-                                                    $exrates_eur_rate = (float) get_field('exrates_eur_rate', 'option');
-                                                    $exrates_usd_rate = (float) get_field('exrates_usd_rate', 'option');
-                                                     
-                                                    $price_byn = $equipment_price * $exrates_eur_rate;
-                                                    $price_usd = $price_byn / $exrates_usd_rate;
-                                                ?>
-                                                <i class="equipment-price-amount"><?php echo number_format($price_byn, 0, ',', ' '); ?> руб.</i><?php /* <i>Расчетная цена</i> */ ?><?php /* <i><?php echo number_format($equipment_price, 0, ',', ' '); ?> &euro;</i> */ ?>
-                                            </div>
+                                            <?php
+                                                /*
+                                                $equipment_price = (int) get_field('equipment_price');
+
+                                                $exrates_eur_rate = (float) get_field('exrates_eur_rate', 'option');
+                                                $exrates_usd_rate = (float) get_field('exrates_usd_rate', 'option');
+
+                                                $price_byn = $equipment_price * $exrates_eur_rate;
+                                                $price_usd = $price_byn / $exrates_usd_rate;
+                                                */
+                                                $price_byn = (int) get_field('equipment_price_byn');
+                                            ?>
+                                            <?php if ($price_byn > 0) : ?>
+                                                <div class="price-wrap">
+                                                    <i class="equipment-price-amount"><?php echo esc_html(number_format($price_byn, 0, ',', ' ')); ?> руб.</i><?php /* <i>Расчетная цена</i> */ ?><?php /* <i><?php echo number_format($equipment_price, 0, ',', ' '); ?> &euro;</i> */ ?>
+                                                </div>
+                                            <?php endif; ?>
                                         </div>
                     
                                         <div class="basic-options-list" list>
