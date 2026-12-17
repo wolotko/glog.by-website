@@ -35,6 +35,8 @@
         aspect-ratio: 16 / 9;
         margin-top: 1.5rem;
         border: 0;
+        border-radius: 20px;
+        overflow: hidden;
     }
 </style>
 
