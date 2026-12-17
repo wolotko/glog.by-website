@@ -1136,6 +1136,16 @@ a {
     width: 100%;
 }
 
+.equipment-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 1.5rem;
+    border: 0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
 .post-button {
     background-color: transparent;
     color: var(--accent-color) !important;

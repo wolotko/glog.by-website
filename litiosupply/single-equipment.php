@@ -28,16 +28,6 @@
     #copy-equipment-position-code[data-copied] .copy-check {
         display: inline;
     }
-
-    .equipment-video {
-        display: block;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        margin-top: 1.5rem;
-        border: 0;
-        border-radius: 20px;
-        overflow: hidden;
-    }
 </style>
 
   
