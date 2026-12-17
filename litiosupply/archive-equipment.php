@@ -2,6 +2,7 @@
     global $wp_query;
     $cart_hidden = function_exists('glog_requests_cart_hidden') && glog_requests_cart_hidden();
     $paged = max(1, (int) get_query_var('paged'));
+    $equipment_archive_url = is_tag() ? get_post_type_archive_link('equipment') : false;
     get_header('', array('type' => 'text'));
 ?>
     <section class="text-head">
@@ -20,6 +21,11 @@
                         endif;
                     ?>
                     <h1><?php echo esc_html($h1); ?></h1>
+                    <?php if ($equipment_archive_url) : ?>
+                        <a href="<?php echo esc_url($equipment_archive_url); ?>" class="btn btn-accent-outline rounded-pill fs-6 px-3 py-2 gap-2 mt-3">
+                            <span aria-hidden="true">&larr;</span> Смотреть другие позиции
+                        </a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -123,6 +129,13 @@
                 </div>
             <?php else : ?>
                 <div class="col-12"><div class="trucks-empty">Ничего не найдено.</div></div>
+            <?php endif; ?>
+            <?php if ($equipment_archive_url) : ?>
+                <div class="d-grid d-sm-flex justify-content-sm-center mt-4">
+                    <a href="<?php echo esc_url($equipment_archive_url); ?>" class="btn btn-accent fs-6 px-4 py-3 gap-2">
+                        Смотреть другие позиции <span aria-hidden="true">&rarr;</span>
+                    </a>
+                </div>
             <?php endif; ?>
             </div>
         </section>
