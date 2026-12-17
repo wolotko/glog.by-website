@@ -77,7 +77,7 @@ $default_title = $selected_ids ? 'Оборудование' : 'В наличии
                             <div class="cont">
                                 <div class="stock-price">
                                     <h3>
-                                        <a href="<?php echo esc_url($link); ?>"><?php echo esc_html($title); ?></a>
+                                        <a class="equipment-card-title" href="<?php echo esc_url($link); ?>"><?php echo esc_html($title); ?></a>
                                     </h3>
                                     <?php if ($price > 0) : ?>
                                         <div class="price-wrap">

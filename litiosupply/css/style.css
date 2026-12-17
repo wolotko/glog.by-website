@@ -1764,6 +1764,18 @@ a {
         order:0;
     }
 }
+.cars2 .stock-price .equipment-card-title {
+    display: block;
+    color: inherit;
+    font-size: inherit;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.cars2 .stock-price .equipment-card-title:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}
+
 .text-image-action {
     margin-top: 30px;
 }
