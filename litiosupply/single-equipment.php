@@ -28,6 +28,14 @@
     #copy-equipment-position-code[data-copied] .copy-check {
         display: inline;
     }
+
+    .equipment-video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        margin-top: 1.5rem;
+        border: 0;
+    }
 </style>
 
   
@@ -172,6 +180,42 @@
             </div>
             <div class="container">
                 <?php echo get_field('equipment_description'); ?>
+                <?php
+                    $youtube_url = trim((string) get_field('youtube_link'));
+                    $youtube_id = '';
+                    if ($youtube_url !== '') {
+                        if (strpos($youtube_url, '//') === 0) {
+                            $youtube_url = 'https:' . $youtube_url;
+                        } elseif (!preg_match('~^[a-z][a-z0-9+.-]*://~i', $youtube_url)) {
+                            $youtube_url = 'https://' . $youtube_url;
+                        }
+
+                        $youtube_parts = wp_parse_url($youtube_url);
+                        $youtube_host = strtolower($youtube_parts['host'] ?? '');
+                        $youtube_path = rtrim($youtube_parts['path'] ?? '', '/');
+                        if (in_array(strtolower($youtube_parts['scheme'] ?? ''), ['http', 'https'], true)
+                            && !isset($youtube_parts['user']) && !isset($youtube_parts['pass'])) {
+                            if (in_array($youtube_host, ['youtu.be', 'www.youtu.be'], true)) {
+                                $youtube_id = substr($youtube_path, 1);
+                            } elseif (in_array($youtube_host, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com'], true) && $youtube_path === '/watch') {
+                                parse_str($youtube_parts['query'] ?? '', $youtube_query);
+                                $youtube_id = $youtube_query['v'] ?? '';
+                            } elseif (in_array($youtube_host, ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com'], true)
+                                && preg_match('~^/(?:shorts|live|embed|v)/([^/]+)$~D', $youtube_path, $youtube_match)) {
+                                $youtube_id = $youtube_match[1];
+                            }
+                        }
+                    }
+                ?>
+                <?php if (is_string($youtube_id) && preg_match('/^[A-Za-z0-9_-]{11}$/D', $youtube_id)) : ?>
+                    <iframe class="equipment-video"
+                            src="<?php echo esc_url('https://www.youtube-nocookie.com/embed/' . $youtube_id); ?>"
+                            title="Видео об оборудовании"
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allow="encrypted-media; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                <?php endif; ?>
             </div>
         </section>        
         
