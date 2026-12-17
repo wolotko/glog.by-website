@@ -32,7 +32,14 @@
                             <a href="<?php the_permalink(); ?>" class="btn btn-accent px-5 py-3">Подробнее</a>
                         </div>
                     <?php endwhile; ?>
-                    <?php the_posts_pagination(); ?>
+                    <?php
+                        the_posts_pagination([
+                            'type'      => 'list',
+                            'class'     => 'pagination justify-content-center text-center',
+                            'prev_text' => '<span class="visually-hidden">Предыдущая страница</span>&larr;',
+                            'next_text' => '<span class="visually-hidden">Следующая страница</span>&rarr;',
+                        ]);
+                    ?>
                 </div>
             </div>
         </div>
