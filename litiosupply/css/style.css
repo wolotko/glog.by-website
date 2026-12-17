@@ -1800,6 +1800,11 @@ a {
         text-align: left !important;
     }
 
+    .project-card h3,
+    .project-card .text-image-copy > :last-child {
+        margin-bottom: 0;
+    }
+
     .project-card .text-image-action {
         margin-top: 0;
     }
