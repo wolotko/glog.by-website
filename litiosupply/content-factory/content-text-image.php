@@ -1,8 +1,8 @@
 <?php
 $is_project_card = is_page('proekty');
-$text_tag = $is_project_card ? 'div' : 'p';
+$compact_text_image = $is_project_card || is_singular('news');
 ?>
-<div class="section<?php if ($is_project_card) : ?> project-card<?php endif; ?>" <?php if($args['order']): ?>order<?php endif; ?> textimage>
+<div class="section<?php if ($is_project_card) : ?> project-card<?php endif; ?><?php if ($compact_text_image) : ?> text-image-compact<?php endif; ?>" <?php if($args['order']): ?>order<?php endif; ?> textimage>
     <div class="r-container">
         <div class="row row-cols-lg-2 row-cols-1 align-items-center">
             <div class="col col-lg-5 ps-0 pe-0 mt-5 mb-5">
@@ -21,7 +21,7 @@ $text_tag = $is_project_card ? 'div' : 'p';
 						<h3 class="fw-semibold"><?php echo $args['title']; ?></h3>
                     <?php endif; ?>
                     <?php if($args['text'] != '' ) : ?>
-                        <<?php echo $text_tag; ?> class="text-color-2 text-image-copy"><?php echo $args['text']; ?></<?php echo $text_tag; ?>>
+                        <div class="text-color-2 text-image-copy"><?php echo $args['text']; ?></div>
                     <?php endif; ?>
                     
                     <?php if($args['list']) : ?>
@@ -38,7 +38,7 @@ $text_tag = $is_project_card ? 'div' : 'p';
                     <?php endif; ?>
                     
                     <?php if($args['text_2'] != '' ) : ?>
-                        <<?php echo $text_tag; ?> class="text-color-2 text-image-copy"><?php echo $args['text_2']; ?></<?php echo $text_tag; ?>>
+                        <div class="text-color-2 text-image-copy"><?php echo $args['text_2']; ?></div>
                     <?php endif; ?>
                     
                     

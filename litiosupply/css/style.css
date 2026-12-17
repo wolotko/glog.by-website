@@ -1774,56 +1774,92 @@ a {
 }
 
 @media (max-width: 767.98px) {
-    .section.project-card {
+    .news-article > .section:is([text], #contacts) {
+        padding: 20px 16px;
+        text-align: left;
+    }
+
+    .news-article > .section[text] > .r-container > .row,
+    .news-article > #contacts > .r-container > .d-flex > .row {
+        --bs-gutter-x: 0;
+    }
+
+    .news-article > .section[text] h3 {
+        padding-bottom: 0 !important;
+        margin-bottom: 12px;
+    }
+
+    .news-article :is(.section[text], .text-image-compact) :is(p, li, .text-image-feature .text-color-2) {
+        font-size: 15px;
+        line-height: 1.55;
+    }
+
+    .news-article .text-image-copy :is(p, ul, ol):not(:last-child) {
+        margin-bottom: 12px;
+    }
+
+    .news-article .text-image-copy ul {
+        list-style: disc;
+    }
+
+    .news-article .text-image-copy :is(ul, ol) {
+        padding-inline-start: 1.25em;
+    }
+
+    .news-article > .section[text] .col > :last-child {
+        margin-bottom: 0;
+    }
+
+    .section.text-image-compact {
         padding: 20px 16px;
     }
 
-    .project-card .row {
+    .text-image-compact .row {
         --bs-gutter-x: 0;
         row-gap: 16px;
     }
 
-    .project-card .col-lg-5 {
+    .text-image-compact .col-lg-5 {
         margin-block: 0 !important;
     }
 
-    .project-card .col-lg-5 .mb-3 {
+    .text-image-compact .col-lg-5 .mb-3 {
         margin-bottom: 0 !important;
     }
 
-    .project-card :is(.col-lg-5 .px-3, .col-lg-7, .col-lg-7 .px-4) {
+    .text-image-compact :is(.col-lg-5 .px-3, .col-lg-7, .col-lg-7 .px-4) {
         padding-inline: 0 !important;
     }
 
-    .project-card .col-lg-7 > .d-flex {
+    .text-image-compact .col-lg-7 > .d-flex {
         align-items: stretch !important;
         text-align: left !important;
     }
 
-    .project-card h3,
-    .project-card .text-image-copy > :last-child {
+    .text-image-compact h3,
+    .text-image-compact .text-image-copy > :last-child {
         margin-bottom: 0;
     }
 
-    .project-card .text-image-feature {
+    .text-image-compact .text-image-feature {
         display: grid !important;
         grid-template-columns: 20px minmax(0, 1fr);
         column-gap: 12px !important;
         align-items: start !important;
     }
 
-    .project-card .text-image-feature .fa-circle-check {
+    .text-image-compact .text-image-feature .fa-circle-check {
         margin-top: 2px !important;
         font-size: 18px;
         line-height: 1;
         vertical-align: top;
     }
 
-    .project-card .text-image-action {
+    .text-image-compact .text-image-action {
         margin-top: 0;
     }
 
-    .project-card .text-image-action .btn {
+    .text-image-compact .text-image-action .btn {
         width: 100%;
         justify-content: center;
         text-align: center;

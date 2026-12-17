@@ -22,7 +22,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="<?php bloginfo('template_directory') ?>/css/style-trucks.css?v=2.17">
-    <link rel="stylesheet" href="<?php bloginfo('template_directory') ?>/css/style.css?v=2.20">
+    <link rel="stylesheet" href="<?php bloginfo('template_directory') ?>/css/style.css?v=2.21">
     
     <title><?php echo $title; ?></title>
     
@@ -254,7 +254,7 @@
     </header>
     <!-- End Header -->
     
-    <main>
+    <main<?php if (is_singular('news')) : ?> class="news-article"<?php endif; ?>>
         <?php if(!is_front_page() && !is_page(array('services', 'contacts')) && !is_archive('news') && !is_singular('news') && !is_archive('trucks') && !is_singular('trucks') ) : ?>
             <div slogan>
                 <div class="r-container">
