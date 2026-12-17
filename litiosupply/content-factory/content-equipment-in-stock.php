@@ -1,8 +1,17 @@
 <?php
-$selected_ids = array_filter(
-    array_map('intval', (array) ($args['equipment_items'] ?? [])),
-    static fn (int $id): bool => $id > 0
-);
+$selected_items = $args['equipment_items'] ?? [];
+$selected_ids = [];
+
+foreach (is_array($selected_items) ? $selected_items : [$selected_items] as $selected_item) {
+    if ($selected_item instanceof WP_Post) {
+        $selected_item = $selected_item->ID;
+    }
+
+    if (is_numeric($selected_item) && (int) $selected_item > 0) {
+        $selected_ids[] = (int) $selected_item;
+    }
+}
+
 $equipment_query_args = [
     'post_type'      => 'equipment',
     'post_status'    => 'publish',
