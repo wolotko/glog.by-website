@@ -60,7 +60,6 @@
     }
 
     .equipment-terms-notice {
-        max-width: 90ch;
         margin: 0;
         color: #435568;
         font-size: 15px;
