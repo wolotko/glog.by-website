@@ -14,7 +14,7 @@
                         <a href="tel:+375333592626" class="fs-6"><i class="fa-solid fa-phone"></i><em>+375(33)359-26-26</em></a>
                     </span>
                     <span class="text-center fs-6">
-                        <a href="mailto:info.glog.by@gmail.com" class="fs-6"><i class="fa-solid fa-envelope"></i><em>info.glog.by@gmail.com</em></a>
+                        <a href="mailto:info@glog.by" class="fs-6"><i class="fa-solid fa-envelope"></i><em>info@glog.by</em></a>
                     </span>
                     <span class="text-center text-color fs-6">
                         <?php if($pid == 69): ?>

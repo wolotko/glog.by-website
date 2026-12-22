@@ -141,7 +141,7 @@
 						<a href="tel:+375333592626"><i class="fa-solid fa-phone"></i><em>+375(33)359-26-26</em></a>
 					</li>
 					<li>
-						<a href="mailto:info.glog.by@gmail.com"><i class="fa-solid fa-envelope"></i><em>info.glog.by@gmail.com</em></a>
+						<a href="mailto:info@glog.by"><i class="fa-solid fa-envelope"></i><em>info@glog.by</em></a>
 					</li>
 					<li><a href="https://t.me/+375336904646" target="_blank"><i class="fab fa-telegram"></i></a></li>
 					<li><a href="viber://chat?number=%2B375336904646" target="_blank"><i class="fab fa-viber"></i></a></li>
