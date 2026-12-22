@@ -34,7 +34,7 @@
         padding: clamp(16px, 3vw, 28px);
         border: 1px solid #dfe7ef;
         border-radius: 12px;
-        background: #f5f8fb;
+        background: var(--background-color);
         overflow-wrap: anywhere;
     }
 
