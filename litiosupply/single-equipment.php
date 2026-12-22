@@ -177,7 +177,7 @@
         
         <section track-tech>
             <div class="container">
-                <h3>Технические данные &laquo;<?php echo get_field('sharing_title'); ?>&raquo;</h3>
+                <h3>Технические характеристики<br><?php echo esc_html(get_field('sharing_title') ?: get_the_title()); ?></h3>
             </div>
             <?php
                 $tech_info = get_field('equipment_tech_info') ?: [];
