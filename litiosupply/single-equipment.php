@@ -28,6 +28,57 @@
     #copy-equipment-position-code[data-copied] .copy-check {
         display: inline;
     }
+
+    .equipment-terms {
+        grid-column: 1 / -1;
+        padding: clamp(16px, 3vw, 28px);
+        border: 1px solid #dfe7ef;
+        border-radius: 12px;
+        background: #f5f8fb;
+        overflow-wrap: anywhere;
+    }
+
+    .equipment-terms-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .equipment-terms-links a {
+        color: var(--accent-color, #154d8a);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .equipment-terms-links a:hover,
+    .equipment-terms-links a:focus-visible {
+        color: var(--text-color, #0b2342);
+    }
+
+    .equipment-terms-notice {
+        max-width: 90ch;
+        margin: 0;
+        color: #435568;
+        font-size: 15px;
+        line-height: 1.65;
+        white-space: pre-line;
+    }
+
+    .equipment-terms-links + .equipment-terms-notice {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #dfe7ef;
+    }
+
+    @media (max-width: 992px) {
+        .equipment-terms {
+            margin-top: 24px;
+        }
+    }
 </style>
 
   
@@ -145,22 +196,6 @@
                                 Добавить в корзину
                             </a>
                         <?php endif; ?>
-                        <?php if (function_exists('glog_requests_settings')) : ?>
-                            <?php $request_settings = glog_requests_settings(); ?>
-                            <?php if (!$cart_hidden): ?>
-                                <p class="glog-equipment-order-links">
-                                    <?php if ($request_settings['delivery']) : ?>
-                                        <a href="<?php echo esc_url($request_settings['delivery']); ?>">Условия поставки и оплаты</a>
-                                    <?php endif; ?>
-                                    <?php if ($request_settings['returns']) : ?>
-                                        <a href="<?php echo esc_url($request_settings['returns']); ?>">Условия возврата</a>
-                                    <?php endif; ?>
-                                </p>
-                            <?php endif; ?>
-                            <?php if (!empty($request_settings['price_notice'])) : ?>
-                                <div class="glog-equipment-order-notice"><?php echo esc_html($request_settings['price_notice']); ?></div>
-                            <?php endif; ?>
-                        <?php endif; ?>
                     </div>
                 </div>
             </div>
@@ -203,6 +238,31 @@
                         <?php endforeach; ?>
                     </div>
                 <?php endforeach; ?>
+                <?php if (function_exists('glog_requests_settings')) : ?>
+                    <?php
+                        $request_settings = glog_requests_settings();
+                        $delivery_url = $cart_hidden ? '' : $request_settings['delivery'];
+                        $returns_url = $cart_hidden ? '' : $request_settings['returns'];
+                        $price_notice = $request_settings['price_notice'];
+                    ?>
+                    <?php if ($delivery_url || $returns_url || $price_notice) : ?>
+                        <div class="equipment-terms">
+                            <?php if ($delivery_url || $returns_url) : ?>
+                                <ul class="equipment-terms-links">
+                                    <?php if ($delivery_url) : ?>
+                                        <li><a href="<?php echo esc_url($delivery_url); ?>">Условия поставки и оплаты</a></li>
+                                    <?php endif; ?>
+                                    <?php if ($returns_url) : ?>
+                                        <li><a href="<?php echo esc_url($returns_url); ?>">Условия возврата</a></li>
+                                    <?php endif; ?>
+                                </ul>
+                            <?php endif; ?>
+                            <?php if ($price_notice) : ?>
+                                <p class="equipment-terms-notice"><?php echo esc_html($price_notice); ?></p>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                <?php endif; ?>
             </div>
         </section>
 
